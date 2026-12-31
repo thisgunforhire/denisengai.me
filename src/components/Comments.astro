@@ -1,0 +1,35 @@
+---
+// Giscus comments, powered by GitHub Discussions.
+// Fill in repoId/categoryId from https://giscus.app once the repository
+// thisgunforhire/denisengai.me has Discussions enabled and the Giscus
+// app installed. Until then this renders nothing.
+const repo = "thisgunforhire/denisengai.me";
+const repoId = import.meta.env.PUBLIC_GISCUS_REPO_ID ?? "";
+const category = "Announcements";
+const categoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID ?? "";
+const ready = Boolean(repoId && categoryId);
+---
+
+{ready && (
+  <section class="comments" aria-label="Comments">
+    <h2 class="section-label">Comments</h2>
+    <script
+      is:inline
+      src="https://giscus.app/client.js"
+      data-repo={repo}
+      data-repo-id={repoId}
+      data-category={category}
+      data-category-id={categoryId}
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="bottom"
+      data-theme="preferred_color_scheme"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </section>
+)}
