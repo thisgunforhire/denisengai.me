@@ -1,0 +1,51 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_TAGLINE } from "../consts";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<BaseLayout hero>
+  <section class="hero">
+    <div class="hero-inner">
+      <img class="avatar" src="/avatar.jpg" alt="Portrait of Denise Ngai" width="200" height="200" />
+      <h1><span class="hash">#</span>denisengai</h1>
+      <p class="tagline">{SITE_TAGLINE}</p>
+      <div class="rule" aria-hidden="true"></div>
+      <a class="scroll-cue" href="#posts">Read the blog ↓</a>
+    </div>
+  </section>
+
+  <div class="intro">
+    <p>Hello, world! I am awesome.</p>
+  </div>
+
+  <main class="wrap" id="posts">
+    <h2 class="section-label">Latest Posts</h2>
+    <ul class="post-list">
+      {
+        posts.map((post) => (
+          <li class="post-card">
+            <div class="date">{fmt(post.data.pubDate)}</div>
+            <h2>
+              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.description}</p>
+            {post.data.tags.length > 0 && (
+              <div class="tags">
+                {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+            )}
+            <a class="read-more" href={`/blog/${post.id}/`}>Continue reading →</a>
+          </li>
+        ))
+      }
+    </ul>
+    {posts.length === 0 && <p style="text-align:center">No posts yet.</p>}
+  </main>
+</BaseLayout>
