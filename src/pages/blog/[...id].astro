@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Comments from "../../components/Comments.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} pubDate={post.data.pubDate} type="article">
+  <main class="wrap page">
+    <a class="back-link" href="/#posts">← All posts</a>
+    <article class="post">
+      <h1>{post.data.title}</h1>
+      <div class="post-meta">
+        {fmt(post.data.pubDate)}
+        {post.data.updatedDate && <> · updated {fmt(post.data.updatedDate)}</>}
+        {post.data.tags.length > 0 && (
+          <div class="tags" style="margin-top:0.9rem">
+            {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        )}
+      </div>
+      <Content />
+    </article>
+    <Comments />
+  </main>
+</BaseLayout>
