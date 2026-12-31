@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://denisengai.me/sitemap-index.xml
